@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+<defs>
+<radialGradient id="body" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9a6a32"/><stop offset=".7" stop-color="#a2702f"/><stop offset=".94" stop-color="#d59a4e"/><stop offset="1" stop-color="#d59a4e" stop-opacity=".55"/></radialGradient>
+<radialGradient id="eye" cx="50%" cy="65%" r="65%"><stop offset="0" stop-color="#1f6f78"/><stop offset=".55" stop-color="#0b2b33"/><stop offset="1" stop-color="#04141a"/></radialGradient>
+<linearGradient id="cup" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#80551f"/><stop offset="1" stop-color="#553610"/></linearGradient>
+<radialGradient id="cheek"><stop offset="0" stop-color="#cfe6e8" stop-opacity=".55"/><stop offset="1" stop-color="#cfe6e8" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo"><stop offset=".6" stop-color="#e09a3a" stop-opacity=".35"/><stop offset="1" stop-color="#e09a3a" stop-opacity="0"/></radialGradient>
+</defs>
+<style>.lid{transform-box:fill-box;transform-origin:center;animation:blink 6s infinite}@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}</style>
+<circle cx="120" cy="126" r="112" fill="url(#halo)"/>
+<circle cx="120" cy="128" r="80" fill="url(#body)"/>
+<ellipse cx="90" cy="82" rx="20" ry="11" fill="#fff" opacity=".45" transform="rotate(-30 90 82)"/>
+<path d="M39 128A81 81 0 0 1 201 128" fill="none" stroke="#2c5f66" stroke-width="6" stroke-linecap="round"/>
+
+<rect x="34" y="110" width="20" height="44" rx="10" fill="url(#cup)"/><rect x="186" y="110" width="20" height="44" rx="10" fill="url(#cup)"/>
+
+<g class="lid"><ellipse cx="94" cy="130" rx="12.5" ry="14.5" fill="url(#eye)"/><circle cx="99" cy="123" r="4.8" fill="#fff"/><circle cx="90" cy="138" r="2.2" fill="#fff" opacity=".85"/></g>
+<g class="lid"><ellipse cx="146" cy="130" rx="12.5" ry="14.5" fill="url(#eye)"/><circle cx="151" cy="123" r="4.8" fill="#fff"/><circle cx="142" cy="138" r="2.2" fill="#fff" opacity=".85"/></g>
+<circle cx="75" cy="152" r="13" fill="url(#cheek)"/><circle cx="165" cy="152" r="13" fill="url(#cheek)"/>
+<path d="M108 157q6 -6 12 0t12 0" fill="none" stroke="#1c0d10" stroke-width="4" stroke-linecap="round"/>
+<g fill="none" stroke="#1c0d10" stroke-width="4" stroke-linecap="round"><path d="M82 110q11 2 24 -2"/><path d="M158 110q-11 2 -24 -2"/></g><path d="M176 86q8 12 0 17q-8-5 0-17z" fill="#d8f4ff" opacity=".85"/></svg>
