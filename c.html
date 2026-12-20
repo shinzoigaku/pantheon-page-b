@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Pantheon Method | Breathing, made simple (preview C)</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--y:#F2B518;--ink:#17130E;--cream:#F7F3EA;--paper:#FBF9F4;--red:#C8432B;--teal:#2fb3a5;--blue:#3b7fd0}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--ink);font:400 17px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.big{font-family:Impact,"HelveticaNeue-CondensedBlack","Helvetica Neue Condensed Black","Arial Narrow Bold","Arial Narrow",sans-serif;font-weight:900;font-stretch:condensed;text-transform:uppercase;line-height:.88;letter-spacing:.005em}
+nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,40px);font-weight:800;letter-spacing:.1em;font-size:12px;mix-blend-mode:difference;color:#fff}
+nav a{text-decoration:none;text-transform:uppercase}nav .links{display:flex;gap:clamp(14px,4vw,44px)}
+nav .logo{font-size:14px;letter-spacing:.22em}
+#hero{min-height:100svh;background:var(--paper);position:relative;overflow:hidden;text-align:center;display:flex;flex-direction:column;padding-top:56px}
+.tag{font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--red);text-transform:uppercase}
+#hero .tag{animation:up .9s .1s both}
+#hero h1{font-size:clamp(68px,min(19vw,16vh),190px);color:#111;margin-top:6px;position:relative;z-index:3}
+#hero h1 i{display:inline-block;font-style:normal;animation:drop .8s cubic-bezier(.2,1.6,.4,1) both}
+.stage{position:relative;flex:1;min-height:330px;margin-top:-2vh}
+#c3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.cue{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;z-index:2}
+.cue b{min-width:9.5em;text-align:left}.cue em{font-style:normal;font-variant-numeric:tabular-nums;color:#a99f8c;min-width:1em}
+.arrows{display:flex;gap:3px;height:22px;align-items:center}
+.arrows svg{width:14px;height:14px}
+.cue.in .arrows{color:var(--blue)}.cue.in .arrows svg{animation:aup 1.3s ease-in-out infinite}
+.cue.out .arrows{color:var(--ink)}.cue.out .arrows svg{transform:rotate(180deg);animation:adn 1.3s ease-in-out infinite}
+.cue.hold .arrows{color:#b9ae99}.cue.hold .arrows svg{opacity:.5}
+.arrows svg:nth-child(2){animation-delay:.15s!important}.arrows svg:nth-child(3){animation-delay:.3s!important}
+@keyframes aup{0%,100%{transform:translateY(3px);opacity:.35}50%{transform:translateY(-3px);opacity:1}}
+@keyframes adn{0%,100%{transform:rotate(180deg) translateY(3px);opacity:.35}50%{transform:rotate(180deg) translateY(-3px);opacity:1}}
+.herocopy{position:relative;z-index:3;padding:12px 22px 34px}
+.herocopy p{font-size:clamp(19px,2.4vw,23px);font-weight:700;line-height:1.3;max-width:520px;margin:0 auto}
+.mins{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:16px auto 0;max-width:560px}
+.mins span{font-weight:800;font-size:15px;min-width:44px;padding:8px 12px;border-radius:30px;border:2px solid var(--ink);font-variant-numeric:tabular-nums}
+.mins span.deep{background:var(--ink);color:var(--cream)}
+.mins + small{display:block;margin-top:8px;font-size:14px;color:#7a705d;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--cream);font-weight:800;padding:17px 32px;border-radius:40px;text-decoration:none;transition:transform .25s;font-size:16px;letter-spacing:.02em}
+.btn:hover{transform:scale(1.05)}.btn small{opacity:.65;font-weight:700}
+.btn.y{background:var(--y);color:var(--ink)}.btn.cr{background:var(--cream);color:var(--ink)}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:14px;font-size:13px;font-weight:600;color:#6d6453;list-style:none}
+.stars{color:var(--y);letter-spacing:2px}
+.cta{margin-top:20px}
+section{padding:clamp(76px,11vw,150px) 22px;text-align:center;position:relative}
+h2{font-size:clamp(54px,11vw,136px);margin:14px 0 22px}
+.lede{max-width:560px;margin:0 auto;line-height:1.65;font-size:18px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,34px);max-width:1000px;margin:54px auto 0;perspective:1200px}
+.card{position:relative;text-align:left;padding:34px 28px 30px;border-radius:6px 26px 6px 6px;background:var(--paper);box-shadow:0 1px 0 #0000000d,0 30px 60px -30px #3a2a1240;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card::after{content:"";position:absolute;top:0;right:0;width:46px;height:46px;background:linear-gradient(225deg,var(--cream) 50%,#e4dccb 50%);border-radius:0 26px 0 10px;box-shadow:-4px 4px 10px -4px #0002}
+.card .num{font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--red);text-transform:uppercase}
+.card h3{font-size:clamp(40px,5.6vw,64px);margin:10px 0 14px}
+.card p{font-size:16px;line-height:1.6;color:#3d362b}
+.card ul{list-style:none;margin-top:18px;border-top:1.5px solid #17130e1a}
+.card li{padding:11px 0;border-bottom:1.5px solid #17130e1a;font-size:15px}.card li b{font-weight:800}
+.card.dark{background:var(--ink);color:var(--cream)}.card.dark p{color:#d9d0bf}.card.dark ul,.card.dark li{border-color:#f7f3ea22}.card.dark::after{background:linear-gradient(225deg,var(--cream) 50%,#3a332a 50%)}
+.card.dark .num{color:var(--y)}
+.soon{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.16em;background:var(--y);color:var(--ink);padding:2px 7px;border-radius:9px;margin-left:6px;vertical-align:2px}
+.ladder{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin:48px auto 0;max-width:640px}
+.ladder div{flex:1;background:var(--paper);border-radius:4px 4px 0 0;padding:12px 6px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 20px 30px -24px #3a2a1266}
+.ladder div:nth-child(1){height:54px}.ladder div:nth-child(2){height:84px}.ladder div:nth-child(3){height:114px;background:var(--ink);color:var(--cream)}
+.bridge{max-width:600px;margin:24px auto 0;font-size:18px;font-weight:600;line-height:1.5}
+.bridge span{color:var(--red)}
+#mood{background:var(--paper);overflow:hidden}
+.lumiwrap{position:relative;width:min(290px,68vw);aspect-ratio:1;margin:34px auto 6px}
+.lumiwrap::before{content:"";position:absolute;inset:-12%;border-radius:50%;border:1.5px dashed #17130e26;animation:spin 60s linear infinite}
+#lumi{width:100%;height:100%;display:block;overflow:visible}
+#lumi .mouth,#lumi .brow{transition:d .8s,opacity .6s}
+#lumi stop{transition:stop-color 1.2s}
+.lid{transform-box:fill-box;transform-origin:center;animation:blink 6s infinite}@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chips button{font:inherit;font-weight:800;font-size:14px;letter-spacing:.06em;padding:11px 20px;border-radius:30px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .25s,color .25s}
+.chips button.on,.chips button:hover{background:var(--ink);color:var(--cream)}
+#lcue{min-height:1.6em;margin-top:18px;font-weight:700}
+.fine{font-size:13px;color:#857a66;margin-top:10px}
+#sleep{background:#0f0d0a;color:var(--cream);overflow:hidden}
+#sleep .tag{color:var(--y)}
+.moon{width:min(200px,46vw);margin:30px auto 10px;display:block;animation:float 8s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(1.5deg)}}
+#price{background:var(--red);color:var(--cream)}#price .tag{color:var(--cream);opacity:.85}
+.plist{list-style:none;max-width:460px;margin:30px auto 34px;text-align:left}
+.plist li{padding:13px 4px;border-top:2px solid #f3ecdd44;font-weight:600;display:flex;gap:12px}.plist li:last-child{border-bottom:2px solid #f3ecdd44}
+.plist li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;background:var(--cream);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.pay{font-size:13px;opacity:.85;margin-top:16px}
+.proof{margin-top:22px;font-weight:700;font-size:15px}.proof .stars{color:var(--y)}
+.safety{max-width:520px;margin:28px auto 0;font-size:14px;line-height:1.55;background:#00000024;border-radius:14px;padding:14px 18px}
+.safety a{font-weight:800}
+footer{padding:40px 22px 110px;text-align:center;font-size:12px;color:#8a806e;background:var(--cream)}
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:var(--cream);border-radius:40px;padding:8px 8px 8px 20px;box-shadow:0 18px 40px -12px #000a;transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.bar.show{transform:none}.bar b{font-size:15px}.bar small{display:block;font-size:11px;opacity:.65;font-weight:600}
+.bar .btn{padding:12px 20px;font-size:14px}
+.r{opacity:0;transform:translateY(46px);transition:opacity .9s,transform .9s}.r.in{opacity:1;transform:none}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-110%) rotate(-12deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+#fps{position:fixed;left:8px;top:50px;z-index:99;font:700 11px/1 monospace;background:#000c;color:#0f0;padding:5px 7px;border-radius:5px;display:none}
+@media (max-width:760px){
+ nav .links a:not(.go){display:none}
+ .duo{grid-template-columns:1fr}
+ .bar{display:flex}
+ .stage{min-height:min(50vh,400px)}
+ .cue{font-size:11px}
+ .mins span{font-size:14px;padding:7px 10px;min-width:40px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.r{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style></head>
+<body>
+<nav><a class="logo" href="#hero">Pantheon</a><div class="links"><a href="#two">Method + App</a><a href="#mood">Mood</a><a href="#sleep">Sleep</a><a class="go" href="#price">$99</a></div></nav>
+
+<header id="hero">
+ <div class="tag">The Pantheon Method &middot; with the app</div>
+ <h1 class="big" aria-label="Breathe"><i>B</i><i>r</i><i>e</i><i>a</i><i>t</i><i>h</i><i>e</i></h1>
+ <div class="stage">
+  <canvas id="c3d" role="img" aria-label="A folded-paper figure sits in front of a temple and a red sun, wearing headphones, breathing slowly in and out"></canvas>
+  <div class="cue in" id="cue"><span class="arrows" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 14 14"><path d="M2 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 14 14"><path d="M2 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b id="cueW">Breathe in</b><em id="cueN">4</em></div>
+ </div>
+ <div class="herocopy">
+  <p>Breathing, made simple.<br>For everyone, everywhere.</p>
+  <div class="mins" aria-label="Practices of 2, 5, 10, 15 or 20 minutes, or the 50-minute Method"><span>2</span><span>5</span><span>10</span><span>15</span><span>20</span><span class="deep">50</span></div>
+  <small>Minutes. Breathe for as long as you have.</small>
+  <div class="cta"><a class="btn" href="https://thepantheonmethod.com/checkout/?add-to-cart=2293">Start now <small>$99 once</small></a></div>
+  <ul class="trust"><li><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 on Google</li><li>1,000+ listeners</li><li>No subscription</li></ul>
+ </div>
+</header>
+
+<section id="two">
+ <div class="tag r">Beginner to advanced</div>
+ <h2 class="big r">Two minutes.<br>Or fifty.</h2>
+ <p class="lede r">Most days, a short practice in the app. When you have the time, the full Method. One purchase gives you both.</p>
+ <div class="ladder r" aria-hidden="true"><div>Beginner</div><div>Daily rhythm</div><div>The Method</div></div>
+ <div class="duo">
+  <article class="card dark r tilt">
+   <div class="num">Every day &middot; The App</div>
+   <h3 class="big">2 to 20 min</h3>
+   <p>One friendly app for iPhone and Android. Press play and follow the voice. No experience needed.</p>
+   <ul><li><b>Daily practices.</b> Short guided breathing for any moment, with new practices added regularly.</li><li><b>Pantheon Sleep.</b> Short, calm reads on sleep and rest.</li><li><b>Mood with Lumi.</b> Tell Lumi how you feel, then breathe together.<span class="soon">SOON</span></li></ul>
+  </article>
+  <article class="card r tilt">
+   <div class="num">When you have time &middot; The Method</div>
+   <h3 class="big">50 minutes</h3>
+   <p>The full guided journey, inside the app. Headphones on, press play, breathe with the teacher.</p>
+   <ul><li><b>Breath.</b> Kapalabhati, a classical yoga technique: short, active exhales through the nose.</li><li><b>Stillness.</b> Guided breath holds, then a long rest.</li><li><b>Sound.</b> Binaural soundscapes, made for headphones.</li></ul>
+  </article>
+ </div>
+ <p class="bridge r">The app keeps you breathing every day. <span>The Method takes you deeper.</span></p>
+</section>
+
+<section id="mood">
+ <div class="tag r">Mood &middot; coming soon</div>
+ <h2 class="big r">One Lumi.<br>Many moods.</h2>
+ <p class="lede r">Tell Lumi how you feel, and Lumi shows you one slow, gentle breath to follow, until you both feel calm again.</p>
+ <div class="lumiwrap r">
+  <svg id="lumi" viewBox="0 0 240 240" role="img" aria-label="Lumi, a round character with headphones">
+   <defs>
+    <radialGradient id="lb" cx="50%" cy="50%" r="50%"><stop offset="0" style="stop-color:var(--l1)"/><stop offset=".7" style="stop-color:var(--l1)"/><stop offset=".94" style="stop-color:var(--l2)"/><stop offset="1" style="stop-color:var(--l2);stop-opacity:.55"/></radialGradient>
+    <radialGradient id="le" cx="50%" cy="65%" r="65%"><stop offset="0" stop-color="#1f6f78"/><stop offset=".55" stop-color="#0b2b33"/><stop offset="1" stop-color="#04141a"/></radialGradient>
+    <radialGradient id="lh"><stop offset=".6" style="stop-color:var(--l3);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--l3);stop-opacity:0"/></radialGradient>
+    <radialGradient id="lc"><stop offset="0" stop-color="#cfe6e8" stop-opacity=".55"/><stop offset="1" stop-color="#cfe6e8" stop-opacity="0"/></radialGradient>
+   </defs>
+   <g id="lbody" style="transform-origin:120px 128px">
+    <circle cx="120" cy="126" r="112" fill="url(#lh)"/>
+    <circle cx="120" cy="128" r="80" fill="url(#lb)"/>
+    <ellipse cx="90" cy="82" rx="20" ry="11" fill="#fff" opacity=".45" transform="rotate(-30 90 82)"/>
+    <path d="M47 118C44 34 196 34 193 118" fill="none" stroke="#17130E" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/>
+    <rect x="34" y="110" width="20" height="44" rx="10" fill="#17130E" fill-opacity=".7"/><rect x="186" y="110" width="20" height="44" rx="10" fill="#17130E" fill-opacity=".7"/>
+    <g class="lid"><ellipse cx="94" cy="130" rx="14" ry="17" fill="url(#le)"/><circle cx="99" cy="123" r="6" fill="#fff"/><circle cx="90" cy="138" r="2.8" fill="#fff" opacity=".9"/></g>
+    <g class="lid"><ellipse cx="146" cy="130" rx="14" ry="17" fill="url(#le)"/><circle cx="151" cy="123" r="6" fill="#fff"/><circle cx="142" cy="138" r="2.8" fill="#fff" opacity=".9"/></g>
+    <circle cx="75" cy="152" r="13" fill="url(#lc)"/><circle cx="165" cy="152" r="13" fill="url(#lc)"/>
+    <path class="brow" id="bl" d="M84 108l20 0" fill="none" stroke="#1c0d10" stroke-width="4" stroke-linecap="round" opacity="0"/>
+    <path class="brow" id="br" d="M156 108l-20 0" fill="none" stroke="#1c0d10" stroke-width="4" stroke-linecap="round" opacity="0"/>
+    <path class="mouth" id="mo" d="M110 153q10 11 20 0" fill="none" stroke="#08262e" stroke-width="3.6" stroke-linecap="round"/>
+   </g>
+  </svg>
+ </div>
+ <div class="chips" role="group" aria-label="Choose a mood"><button data-m="anxious">Anxious</button><button data-m="stressed">Stressed</button><button data-m="angry">Angry</button><button data-m="calm" class="on">Calm</button></div>
+ <p id="lcue" aria-live="polite">Lumi is calm. Pick a mood to see how it works.</p>
+ <p class="fine">A breathing support tool, not medical treatment.</p>
+</section>
+
+<section id="sleep">
+ <div class="tag r">Pantheon Sleep</div>
+ <svg class="moon r" viewBox="0 0 200 200" aria-hidden="true">
+  <g stroke="#0f0d0a" stroke-width=".8" stroke-linejoin="round">
+   <path d="M120 18L70 34L96 70Z" fill="#f4efe4"/><path d="M70 34L40 80L96 70Z" fill="#e2dccd"/><path d="M40 80L34 128L88 108Z" fill="#cfc8b8"/><path d="M40 80L96 70L88 108Z" fill="#ece6d8"/>
+   <path d="M34 128L62 170L88 108Z" fill="#bdb6a6"/><path d="M62 170L112 184L100 140Z" fill="#d8d1c1"/><path d="M62 170L100 140L88 108Z" fill="#c8c1b1"/><path d="M112 184L160 166L100 140Z" fill="#e8e2d3"/>
+   <path d="M120 18L96 70L118 60Z" fill="#fbf8f1"/><path d="M160 166L128 140L100 140Z" fill="#a9a293"/>
+  </g>
+  <circle cx="150" cy="44" r="3" fill="#F2B518"/><circle cx="176" cy="96" r="2" fill="#f7f3ea"/>
+ </svg>
+ <h2 class="big r">Rest,<br>made simple</h2>
+ <p class="lede r" style="color:#d9d0bf">Five-minute reads on sleep and rest, in plain words and checked against research. Inside the app.</p>
+</section>
+
+<section id="price">
+ <div class="tag r">One price</div>
+ <h2 class="big r">$99 once.<br>Yours for life.</h2>
+ <p class="lede r">One payment &middot; lifetime access &middot; no subscription.</p>
+ <ul class="plist r">
+  <li>The Pantheon app for iPhone and Android</li>
+  <li>Daily practices of 2 to 20 minutes, with new ones added regularly</li>
+  <li>The 50-minute Method and a short introduction</li>
+  <li>Pantheon Sleep reads</li>
+  <li>Mood with Lumi when it arrives</li>
+ </ul>
+ <a class="btn cr r" href="https://thepantheonmethod.com/checkout/?add-to-cart=2293">Start now <small>$99 once</small></a>
+ <p class="pay">Instant access &middot; Card &middot; Apple Pay &middot; Google Pay &middot; PayPal</p>
+ <p class="proof"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 on Google &middot; 1,000+ listeners</p>
+ <p class="safety">The Method uses forceful breathing with breath holds. It is not for everyone. <a href="https://thepantheonmethod.com/safety-precautions/">Check who should not do this</a>.</p>
+</section>
+
+<footer>The Pantheon Method &middot; preview C, not a live page</footer>
+
+<div class="bar" id="bar"><div><b>$99 once</b><small>Lifetime access &middot; no subscription</small></div><a class="btn y" href="https://thepantheonmethod.com/checkout/?add-to-cart=2293">Start now</a></div>
+<div id="fps"></div>
+
+<script>
+(()=>{
+'use strict';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TAU=Math.PI*2;
+/* breath clock: in 4, hold 2, out 6 */
+const IN=4,HOLD=2,OUT=6,CYC=IN+HOLD+OUT;
+const ease=u=>(1-Math.cos(Math.PI*u))/2;
+function breath(s){const t=s%CYC;if(t<IN)return{b:ease(t/IN),ph:'in',left:IN-t};if(t<IN+HOLD)return{b:1,ph:'hold',left:IN+HOLD-t};return{b:1-ease((t-IN-HOLD)/OUT),ph:'out',left:CYC-t}}
+
+/* low-poly paper mesh */
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],norm=a=>{const l=Math.hypot(...a)||1;return[a[0]/l,a[1]/l,a[2]/l]};
+function blob(rx,ry,rz,lat,lon,jit){
+ const V=[[0,ry,0]];
+ for(let i=1;i<=lat;i++){const th=Math.PI*i/(lat+1);for(let j=0;j<lon;j++){const p=TAU*(j+(i%2)*.5)/lon;V.push([Math.sin(th)*Math.cos(p)*rx,Math.cos(th)*ry,Math.sin(th)*Math.sin(p)*rz])}}
+ V.push([0,-ry,0]);
+ for(const v of V){const k=1+(rnd()-.5)*jit;v[0]*=k;v[1]*=k;v[2]*=k}
+ const T=[],last=V.length-1;
+ for(let j=0;j<lon;j++){const j1=(j+1)%lon;T.push([0,1+j,1+j1]);const a=1+(lat-1)*lon;T.push([a+j,last,a+j1])}
+ for(let i=0;i<lat-1;i++){const a=1+i*lon,b=a+lon;for(let j=0;j<lon;j++){const j1=(j+1)%lon;T.push([a+j,b+j,a+j1],[a+j1,b+j,b+j1])}}
+ for(const t of T){const A=V[t[0]],B=V[t[1]],C=V[t[2]],n=cross(sub(B,A),sub(C,A)),c=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3,(A[2]+B[2]+C[2])/3];if(dot(n,c)<0){const s=t[1];t[1]=t[2];t[2]=s}t.push(.94+rnd()*.12)}
+ return{V,T};
+}
+const parts=[];
+const PAPER=[244,238,226],INK=[48,42,38],RED=[200,67,43];
+function part(m,pos,col,br,basis){parts.push({V:m.V,T:m.T,pos,col,br:br||{},B:basis||[[1,0,0],[0,1,0],[0,0,1]]})}
+function seg(a,b,r1,r2,lat,lon,col,br){const d=sub(b,a),L=Math.hypot(...d),y=norm(d),c=cross(y,[0,0,1]);let xx=Math.hypot(...c)<.01?[1,0,0]:norm(c);const z=cross(xx,y);
+ part(blob((r1+r2)/2,L/2+Math.min(r1,r2)*.4,(r1+r2)/2,lat,lon,.12),[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2],col,br,[xx,y,z])}
+part(blob(64,13,34,3,10,.16),[0,12,4],PAPER);
+part(blob(21,12,18,3,7,.14),[-48,16,18],PAPER);part(blob(21,12,18,3,7,.14),[48,16,18],PAPER);
+part(blob(30,17,22,3,8,.12),[0,30,0],PAPER);
+part(blob(33,40,21,5,10,.1),[0,74,0],PAPER,{s:[.05,.03,.09],dy:1.5});
+seg([0,106,0],[0,121,1],8,7,2,6,PAPER,{dy:3.5});
+part(blob(17,21,18,4,8,.1),[0,140,2],PAPER,{dy:4});
+for(const k of[-1,1]){
+ seg([k*35,103,0],[k*47,64,10],9,8,3,6,PAPER,{dy:3});
+ seg([k*47,64,10],[k*40,30,30],7.5,6,3,6,PAPER,{dy:1.6});
+ part(blob(7,5,9,2,6,.1),[k*40,26,33],PAPER,{dy:1});
+ part(blob(5.5,10,9,2,7,.08),[k*19.5,139,2],RED,{dy:4});
+}
+{const N=7;let prev=null;for(let i=0;i<=N;i++){const a=Math.PI*i/N,p=[-Math.cos(a)*21,141+Math.sin(a)*23,1];if(prev)seg(prev,p,2.4,2.4,2,5,INK,{dy:4});prev=p}}
+const NV=parts.reduce((n,p)=>n+p.V.length,0),NT=parts.reduce((n,p)=>n+p.T.length,0);
+
+/* canvas */
+const cv=document.getElementById('c3d'),x=cv.getContext('2d');
+let W=0,H=0,DPR=1,dprCap=Math.min(devicePixelRatio||1,matchMedia('(max-width:760px)').matches?1.6:2);
+function size(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;DPR=dprCap;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR)}
+size();addEventListener('resize',()=>{size();if(!running)draw(lastS)});
+const PV=new Float32Array(NV*3),SV=new Float32Array(NV*2);
+const tris=[];for(let pi=0,o=0;pi<parts.length;pi++){const p=parts[pi];for(const t of p.T)tris.push({a:o+t[0],b:o+t[1],c:o+t[2],tone:t[3],col:p.col,z:0,f:''});o+=p.V.length}
+const Ld=norm([-.55,.65,-.75]);const D=900,PIV=[0,78,0];
+let yaw=0,pitch=-.1,ptr=0,ptrT=0,cyw=1,syw=0,cpt=1,spt=0;
+addEventListener('pointermove',e=>{ptrT=(e.clientX/innerWidth-.5)},{passive:true});
+let F=1,CX=0,CY=0;
+const tmp=new Float32Array(2);
+function proj(X,Y,Z){X-=PIV[0];Y-=PIV[1];Z-=PIV[2];const x1=X*cyw+Z*syw,z1=-X*syw+Z*cyw,y1=Y*cpt-z1*spt,z2=Y*spt+z1*cpt,k=F/(z2+D);tmp[0]=CX+x1*k;tmp[1]=CY-y1*k;return z2}
+const flecks=Array.from({length:14},()=>({x:rnd(),y:rnd(),s:3+rnd()*5,r:rnd()*TAU,v:.3+rnd()*.7,c:rnd()<.35}));
+let rings=[],lastPh='';
+function poly(pts){x.moveTo(pts[0],pts[1])}
+function draw(s){
+ const {b,ph,left}=breath(s);
+ x.setTransform(DPR,0,0,DPR,0,0);x.clearRect(0,0,W,H);
+ const sc=Math.min(H*.8/180,W*.85/150);F=D*sc;CX=W/2;CY=H*.55;
+ ptr+=(ptrT-ptr)*.05;yaw=Math.sin(s*.23)*.42+ptr*.7;pitch=-.1-b*.015;cyw=Math.cos(yaw);syw=Math.sin(yaw);cpt=Math.cos(pitch);spt=Math.sin(pitch);
+ const line=(a,c)=>{proj(a[0],a[1],a[2]);x.moveTo(tmp[0],tmp[1]);proj(c[0],c[1],c[2]);x.lineTo(tmp[0],tmp[1])};
+ // temple far behind
+ x.lineWidth=1;x.strokeStyle='rgba(23,19,14,.16)';x.beginPath();const TZ=330;
+ for(let i=0;i<6;i++){const cx=-190+i*76;line([cx-9,6,TZ],[cx-9,200,TZ]);line([cx+9,6,TZ],[cx+9,200,TZ])}
+ line([-230,206,TZ],[230,206,TZ]);line([-230,218,TZ],[230,218,TZ]);line([-230,218,TZ],[0,290,TZ]);line([0,290,TZ],[230,218,TZ]);
+ line([-250,6,TZ],[250,6,TZ]);line([-270,-6,TZ],[270,-6,TZ]);x.stroke();
+ // red sun
+ proj(0,146,90);const sr=(74+b*6)*F/(D+90);x.fillStyle='#C8432B';x.beginPath();x.arc(tmp[0],tmp[1],sr,0,TAU);x.fill();
+ // wireframe sphere
+ const R=150*(1+.05*b),spin=s*.12;x.strokeStyle='rgba(23,19,14,.13)';x.lineWidth=.8;x.beginPath();
+ for(let m=0;m<8;m++){const a=spin+m*Math.PI/8;for(let k=0;k<=24;k++){const l=-Math.PI/2+Math.PI*k/24;proj(Math.cos(l)*Math.cos(a)*R,PIV[1]+Math.sin(l)*R,Math.cos(l)*Math.sin(a)*R);k?x.lineTo(tmp[0],tmp[1]):x.moveTo(tmp[0],tmp[1])}}
+ for(const l of[-1,-.5,0,.5,1]){const rr=Math.cos(l)*R,yy=PIV[1]+Math.sin(l)*R;for(let k=0;k<=32;k++){const a=TAU*k/32;proj(Math.cos(a)*rr,yy,Math.sin(a)*rr);k?x.lineTo(tmp[0],tmp[1]):x.moveTo(tmp[0],tmp[1])}}
+ x.stroke();
+ // floor ripple per exhale
+ if(ph!==lastPh){if(ph==='out')rings.push(s);lastPh=ph}rings=rings.filter(r=>s-r<7&&s>=r);
+ x.lineWidth=1.2;for(const r0 of rings){const u=(s-r0)/7,rr=70+u*230;x.strokeStyle='rgba(23,19,14,'+(.4*(1-u)).toFixed(3)+')';x.beginPath();for(let k=0;k<=40;k++){const a=TAU*k/40;proj(Math.cos(a)*rr,0,Math.sin(a)*rr);k?x.lineTo(tmp[0],tmp[1]):x.moveTo(tmp[0],tmp[1])}x.stroke()}
+ // soft shadow
+ proj(0,0,6);x.save();x.translate(tmp[0],tmp[1]);x.scale(1,.22);const g=x.createRadialGradient(0,0,0,0,0,95*sc);g.addColorStop(0,'rgba(40,26,10,.28)');g.addColorStop(1,'rgba(40,26,10,0)');x.fillStyle=g;x.beginPath();x.arc(0,0,95*sc,0,TAU);x.fill();x.restore();
+ // figure
+ let o=0;
+ for(const p of parts){const bs=p.br.s,dy=(p.br.dy||0)*b,sx=1+(bs?bs[0]*b:0),sy=1+(bs?bs[1]*b:0),sz=1+(bs?bs[2]*b:0),B=p.B;
+  for(const v of p.V){const lx=v[0]*sx,ly=v[1]*sy,lz=v[2]*sz;
+   const X0=p.pos[0]+lx*B[0][0]+ly*B[1][0]+lz*B[2][0]-PIV[0],Y0=p.pos[1]+dy+lx*B[0][1]+ly*B[1][1]+lz*B[2][1]-PIV[1],Z0=p.pos[2]+lx*B[0][2]+ly*B[1][2]+lz*B[2][2]-PIV[2];
+   const x1=X0*cyw+Z0*syw,z1=-X0*syw+Z0*cyw,y1=Y0*cpt-z1*spt,z2=Y0*spt+z1*cpt;
+   PV[o*3]=x1;PV[o*3+1]=y1;PV[o*3+2]=z2;const k=F/(z2+D);SV[o*2]=CX+x1*k;SV[o*2+1]=CY-y1*k;o++}}
+ const vis=[];
+ for(const t of tris){const a=t.a*3,b2=t.b*3,c=t.c*3;
+  const ux=PV[b2]-PV[a],uy=PV[b2+1]-PV[a+1],uz=PV[b2+2]-PV[a+2],vx=PV[c]-PV[a],vy=PV[c+1]-PV[a+1],vz=PV[c+2]-PV[a+2];
+  const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+  const mx=(PV[a]+PV[b2]+PV[c])/3,my=(PV[a+1]+PV[b2+1]+PV[c+1])/3,mz=(PV[a+2]+PV[b2+2]+PV[c+2])/3;
+  if(nx*mx+ny*my+nz*(mz+D)>=0)continue;
+  const nl=Math.hypot(nx,ny,nz)||1,lam=Math.max(0,(nx*Ld[0]+ny*Ld[1]+nz*Ld[2])/nl);
+  const k=(.5+.5*lam)*t.tone,cl=t.col;t.f='rgb('+(cl[0]*k|0)+','+(cl[1]*k|0)+','+(cl[2]*k|0)+')';t.z=mz;vis.push(t)}
+ vis.sort((p,q)=>q.z-p.z);
+ x.lineJoin='round';x.lineWidth=.7;
+ for(const t of vis){x.fillStyle=x.strokeStyle=t.f;x.beginPath();x.moveTo(SV[t.a*2],SV[t.a*2+1]);x.lineTo(SV[t.b*2],SV[t.b*2+1]);x.lineTo(SV[t.c*2],SV[t.c*2+1]);x.closePath();x.fill();x.stroke()}
+ // sound waves from the ear cups
+ x.lineWidth=1.6;x.lineCap='round';
+ for(const k of[-1,1]){proj(k*24,139+4*b,2);const ex=tmp[0],ey=tmp[1];
+  for(let i=0;i<3;i++){const u=(s*.45+i/3)%1,rr=(8+u*46)*sc,a0=k<0?Math.PI-.55:-.55;x.strokeStyle='rgba(47,179,165,'+(.75*(1-u)).toFixed(3)+')';x.beginPath();x.arc(ex,ey,rr,a0,a0+1.1);x.stroke()}}
+ // drifting paper flecks, faster on the in-breath
+ for(const f of flecks){f.y-=(ph==='in'?.0016:.0005)*f.v;if(f.y<-.05){f.y=1.05;f.x=rnd()}f.r+=.004*f.v;
+  const px=f.x*W,py=f.y*H,ss=f.s;x.fillStyle=f.c?'rgba(200,67,43,.55)':'rgba(23,19,14,.28)';x.beginPath();
+  x.moveTo(px+Math.cos(f.r)*ss,py+Math.sin(f.r)*ss);x.lineTo(px+Math.cos(f.r+2.3)*ss,py+Math.sin(f.r+2.3)*ss);x.lineTo(px+Math.cos(f.r+4.1)*ss*.7,py+Math.sin(f.r+4.1)*ss*.7);x.fill()}
+ cueUpdate(ph,left);
+}
+/* breath cue */
+const cue=document.getElementById('cue'),cueW=document.getElementById('cueW'),cueN=document.getElementById('cueN');let cPh='',cN=-1;
+const WORD={in:'Breathe in',hold:'Hold',out:'Breathe out'};
+function cueUpdate(ph,left){if(ph!==cPh){cPh=ph;cue.className='cue '+ph;cueW.textContent=WORD[ph]}const n=Math.ceil(left);if(n!==cN){cN=n;cueN.textContent=n}}
+
+/* Lumi: one character, many moods */
+const MOODS={
+ calm:{c:['#3f8a86','#62b4ac','#32B0A4'],m:'M110 153q10 11 20 0',bl:'M84 108l20 0',br:'M156 108l-20 0',bo:0,t:'Lumi is calm again. Breathe with Lumi any time.'},
+ anxious:{c:['#564a8c','#8a7cc4','#8a78e0'],m:'M110 158q5 -5 10 0q5 5 10 0',bl:'M82 112l24 -8',br:'M158 112l-24 -8',bo:1,t:'Lumi feels anxious. Follow one slow breath together.'},
+ stressed:{c:['#93652a','#cf9a4c','#e0a24a'],m:'M110 157q10 -2 20 0',bl:'M82 107l24 4',br:'M158 107l-24 4',bo:1,t:'Lumi feels stressed. Breathe in, and a long breath out.'},
+ angry:{c:['#8c3a34','#c4645a','#e06a5a'],m:'M110 160q10 -8 20 0',bl:'M80 106l26 10',br:'M160 106l-26 10',bo:1,t:'Lumi feels angry. Slow it down, one breath at a time.'}};
+const lumi=document.getElementById('lumi'),lb=document.getElementById('lbody'),mo=document.getElementById('mo'),bl=document.getElementById('bl'),br=document.getElementById('br'),lcue=document.getElementById('lcue'),chips=[...document.querySelectorAll('.chips button')];
+let calmAt=0;
+function setMood(m,quiet){const d=MOODS[m];lumi.style.setProperty('--l1',d.c[0]);lumi.style.setProperty('--l2',d.c[1]);lumi.style.setProperty('--l3',d.c[2]);
+ mo.setAttribute('d',d.m);bl.setAttribute('d',d.bl);br.setAttribute('d',d.br);bl.setAttribute('opacity',d.bo);br.setAttribute('opacity',d.bo);
+ chips.forEach(c=>c.classList.toggle('on',c.dataset.m===m));if(!quiet)lcue.textContent=d.t;
+ calmAt=m==='calm'?0:performance.now()+(RM?4000:CYC*1500)}
+setMood('calm',true);
+chips.forEach(c=>c.addEventListener('click',()=>setMood(c.dataset.m)));
+
+/* one loop, runs only while something animated is on screen */
+const t0=performance.now();let lastS=1.5,running=false,raf=0,heroOn=true,lumiOn=false;
+const fpsEl=document.getElementById('fps'),showFps=/[?&]fps/.test(location.search);if(showFps)fpsEl.style.display='block';
+let fc=0,ft=performance.now(),slow=0;window.__fps=0;window.__frameMs=[];
+function frame(now){raf=0;const s=(now-t0)/1000;lastS=s;
+ const a=performance.now();
+ if(heroOn)draw(s);
+ if(lumiOn){const {b}=breath(s);lb.style.transform='scale('+(1+b*.07).toFixed(4)+')';if(calmAt&&now>calmAt)setMood('calm')}
+ if(window.__frameMs.length<600)window.__frameMs.push(performance.now()-a);
+ fc++;if(now-ft>=1000){window.__fps=Math.round(fc*1000/(now-ft));if(showFps)fpsEl.textContent=window.__fps+' fps · '+DPR.toFixed(1)+'x · '+NT+' tris';
+  if(heroOn&&window.__fps<40&&dprCap>1){if(++slow>=2){dprCap=1;size();slow=0}}else slow=0;fc=0;ft=now}
+ if(running)raf=requestAnimationFrame(frame)}
+function sync(){const want=!RM&&!document.hidden&&(heroOn||lumiOn);if(want&&!running){running=true;ft=performance.now();fc=0;raf=requestAnimationFrame(frame)}else if(!want&&running){running=false;if(raf)cancelAnimationFrame(raf);raf=0}}
+if(RM){draw(IN+.5);cue.className='cue hold';setInterval(()=>{if(calmAt&&performance.now()>calmAt)setMood('calm')},1000)}
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.target===cv)heroOn=e.isIntersecting;else lumiOn=e.isIntersecting}sync()},{rootMargin:'40px'});
+io.observe(cv);io.observe(lumi);
+document.addEventListener('visibilitychange',sync);
+
+/* reveal, sticky bar, card tilt */
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.r').forEach(el=>rio.observe(el));
+const bar=document.getElementById('bar'),hero=document.getElementById('hero'),price=document.getElementById('price');let hv=true,pv=false;
+new IntersectionObserver(es=>{for(const e of es){if(e.target===hero)hv=e.isIntersecting;else pv=e.isIntersecting}bar.classList.toggle('show',!hv&&!pv)}).observe(hero);
+new IntersectionObserver(es=>{for(const e of es)pv=e.isIntersecting;bar.classList.toggle('show',!hv&&!pv)}).observe(price);
+if(!RM&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.tilt').forEach(c=>{
+ c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),u=(e.clientX-r.left)/r.width-.5,v=(e.clientY-r.top)/r.height-.5;c.style.transform='rotateY('+(u*8).toFixed(2)+'deg) rotateX('+(-v*8).toFixed(2)+'deg)'});
+ c.addEventListener('pointerleave',()=>{c.style.transform=''})});
+document.querySelectorAll('#hero h1 i').forEach((el,i)=>el.style.animationDelay=(.15+i*.07)+'s');
+})();
+</script>
+</body></html>
