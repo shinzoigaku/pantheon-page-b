@@ -187,6 +187,15 @@ footer a{color:var(--mute);margin:0 8px}
  .sleepband>div:first-child{text-align:center!important}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.reel{position:relative;width:100%;max-width:420px;margin-left:auto;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:#111;cursor:pointer;box-shadow:0 40px 90px rgba(0,0,0,.14)}
+.reel img,.reel iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border:0;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);cursor:pointer;transition:transform .2s}
+.reel:hover .play{transform:translate(-50%,-50%) scale(1.06)}
+.play svg{margin-left:4px}
+ .reel{order:-1;max-width:none;margin:0;aspect-ratio:1/1;border-radius:24px}
+ .reel img{object-position:50% 12%}
+.reel{aspect-ratio:4/5}
 </style>
 </head>
 <body>
@@ -194,19 +203,22 @@ footer a{color:var(--mute);margin:0 8px}
 <header>
  <div class="wrap">
   <img src="https://thepantheonmethod.com/wp-content/uploads/2024/07/logo-webs-scaled-245x40.png" width="159" height="26" alt="The Pantheon Method">
-  <a class="btn" href="https://thepantheonmethod.com/checkout/?add-to-cart=2293">Get the app <small>$99</small></a>
+  <a class="btn" href="https://thepantheonmethod.com/checkout/?add-to-cart=2293">Start now <small>$99</small></a>
  </div>
 </header>
 
 <main>
 <!-- 1. Opening: the app -->
-<section class="hero">
+<section style="padding:14px 18px 0"><div style="max-width:min(420px,46vh);margin:auto"><div class="reel" id="reel" data-id="IA1eXU1zM1Q">
+   <img src="https://thepantheonmethod.com/wp-content/uploads/pantheon-reel-poster-1.webp" width="1216" height="1520" alt="A woman with headphones, eyes closed, during a Pantheon Method session" fetchpriority="high" decoding="async">
+   <button type="button" class="play" aria-label="Play video"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#111"/></svg></button>
+  </div></div></section><section class="hero">
  <div class="wrap">
   <div>
    <p class="eye">The Pantheon Method · with the app</p>
    <h1>Breathing,<br>made simple.</h1>
    <p class="lead">For everyone, everywhere. One friendly app for your first breath and your hundredth session, with the 50-minute Pantheon Method inside.</p>
-   <div class="cta"><div style="margin:0 0 26px"><p style="font-weight:700;font-size:17px;margin:0 0 10px">Got 2 minutes? That counts.</p><div style="display:flex;flex-wrap:wrap;gap:8px"><span style="border:1px solid #ddd;border-radius:30px;padding:7px 15px;font-size:14px;font-weight:600">2 min</span><span style="border:1px solid #ddd;border-radius:30px;padding:7px 15px;font-size:14px;font-weight:600">5 min</span><span style="border:1px solid #ddd;border-radius:30px;padding:7px 15px;font-size:14px;font-weight:600">10 min</span><span style="border:1px solid #ddd;border-radius:30px;padding:7px 15px;font-size:14px;font-weight:600">15 min</span><span style="border:1px solid #ddd;border-radius:30px;padding:7px 15px;font-size:14px;font-weight:600">20 min</span><span style="border:1px solid #ddd;border-radius:30px;padding:7px 15px;font-size:14px;font-weight:600">50 min</span></div></div><a class="btn" href="https://thepantheonmethod.com/checkout/?add-to-cart=2293">Start now <small>$99 once</small></a></div>
+   <div class="cta"><div style="margin:0 0 26px"><p style="font-weight:700;font-size:17px;margin:0 0 10px">Got 2 minutes? That counts.</p></div><a class="btn" href="https://thepantheonmethod.com/checkout/?add-to-cart=2293">Start now <small>$99 once</small></a><p class="refund" style="font:600 13px/1.45 -apple-system,sans-serif;margin:10px auto 0;opacity:.75;text-align:center;flex-basis:100%">14-day money-back guarantee. Not for you? Email us for a full refund.</p></div>
    <ul class="trust">
     <li><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 on Google</li>
     <li>1,000+ listeners</li>
@@ -219,32 +231,44 @@ footer a{color:var(--mute);margin:0 8px}
    <div class="ph side r"><video muted playsinline loop autoplay preload="metadata" poster="https://thepantheonmethod.com/wp-content/uploads/pantheon-app-hum-dark-poster.webp" aria-label="Humming breath in the app"><source src="https://thepantheonmethod.com/wp-content/uploads/pantheon-app-hum-dark.mp4" type="video/mp4"></video></div>
   </div>
  </div>
-</section>
-
-<!-- 2. Mood (coming soon) -->
-<section class="moodsec">
- <div class="wrap mwrap">
-  <div class="lumistage" aria-hidden="true">
-   <div class="halo"></div>
-   <img class="lumi on" data-m="calm" src="dexter-assets/lumi-v4.svg" alt="">
-   <img class="lumi" data-m="anxious" src="dexter-assets/lumi-anxious.svg" alt="">
-   <img class="lumi" data-m="angry" src="dexter-assets/lumi-angry.svg" alt="">
-   <img class="lumi" data-m="stressed" src="dexter-assets/lumi-stressed.svg" alt="">
-   <p class="cue" id="cue">Breathe with me</p>
+</section><section class="center" style="padding-top:24px">
+ <div class="wrap">
+  <p class="eye"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> &nbsp;5.0 on Google</p>
+  <h2>What people say.</h2>
+  <div class="revs">
+   <figure class="rev"><blockquote>The pantheon breathwork and meditation method was a profound experience! It helped me create inner space; it felt like cleaning the internal bedroom!</blockquote><figcaption><b>Anup</b> · Google</figcaption></figure>
+   <figure class="rev"><blockquote>I was really happy to practice this immersive breathing and meditation experience in Rishikesh! Om Namah Shivaya</blockquote><figcaption><b>Samarth Jaiswal</b> · Google</figcaption></figure>
+   <figure class="rev"><blockquote>Powerful and beautiful guided journey</blockquote><figcaption><b>Martina</b> · Google</figcaption></figure>
   </div>
-  <div>
-   <p class="eye">Mood <span class="tag">Coming soon</span></p>
-   <h2>How are you feeling?</h2>
-   <p class="lead">Meet Lumi. Tell Lumi how you feel, and Lumi shows you one slow, gentle breath to follow, until you both feel calm again.</p>
-   <div class="chips" role="group" aria-label="Choose a mood">
-    <button type="button" data-m="anxious" data-c="In 4, out 6">Anxious</button>
-    <button type="button" data-m="angry" data-c="In 4, out 8">Angry</button>
-    <button type="button" data-m="stressed" data-c="Two sips in, long sigh out">Stressed</button>
+  <p class="src">From live sessions and the recorded Method.</p>
+ </div>
+</section><section class="method">
+ <div class="wrap">
+  <div class="center">
+   <p class="eye">Inside the app</p>
+   <h2>The 50-minute Pantheon Method.</h2>
+   <p class="lead">An ancient practice with modern sound. Headphones on, press play, breathe with the teacher.</p>
+  </div>
+  <div class="mgrid">
+   <video controls playsinline preload="none" poster="trailer.jpg" src="trailer.mp4" aria-label="The Pantheon Method trailer"></video>
+   <div>
+    <ul class="facts">
+     <li><b>Breath.</b> Kapalabhati, a classical yoga technique: short, active exhales through the nose.</li>
+     <li><b>Stillness.</b> Guided breath holds, then a long rest.</li>
+     <li><b>Sound.</b> Binaural soundscapes, made for headphones.</li>
+    </ul>
+    <div class="listen">
+     <p>Hear the first minute.</p>
+     <audio controls preload="none" src="https://thepantheonmethod.com/wp-content/uploads/pantheon-preview-opening.mp3"></audio>
+    </div>
+    <p class="note">The Method is a stronger practice than the daily ones. <a href="https://thepantheonmethod.com/safety-precautions/">Check who it is for.</a></p>
    </div>
-   <small class="fine">A breathing support tool, not medical treatment.</small>
   </div>
  </div>
 </section>
+
+<!-- 2. Mood (coming soon) -->
+
 
 <!-- 3. What you get -->
 <section class="get center">
@@ -276,62 +300,13 @@ footer a{color:var(--mute);margin:0 8px}
 </section>
 
 <!-- 5. The Method -->
-<section class="method">
- <div class="wrap">
-  <div class="center">
-   <p class="eye">Inside the app</p>
-   <h2>The 50-minute Pantheon Method.</h2>
-   <p class="lead">An ancient practice with modern sound. Headphones on, press play, breathe with the teacher.</p>
-  </div>
-  <div class="mgrid">
-   <video controls playsinline preload="none" poster="trailer.jpg" src="trailer.mp4" aria-label="The Pantheon Method trailer"></video>
-   <div>
-    <ul class="facts">
-     <li><b>Breath.</b> Kapalabhati, a classical yoga technique: short, active exhales through the nose.</li>
-     <li><b>Stillness.</b> Guided breath holds, then a long rest.</li>
-     <li><b>Sound.</b> Binaural soundscapes, made for headphones.</li>
-    </ul>
-    <div class="listen">
-     <p>Hear the first minute.</p>
-     <audio controls preload="none" src="https://thepantheonmethod.com/wp-content/uploads/pantheon-preview-opening.mp3"></audio>
-    </div>
-    <p class="note">The Method is a stronger practice than the daily ones. <a href="https://thepantheonmethod.com/safety-precautions/">Check who it is for.</a></p>
-   </div>
-  </div>
- </div>
-</section>
+
 
 <!-- 6. Sleep -->
-<section class="center" style="padding-top:24px">
- <div class="wrap">
-  <div class="sleepband">
-   <div style="text-align:left">
-    <p class="eye" style="color:#7fa3a6">Pantheon Sleep</p>
-    <h2 style="color:#fff">Rest, made simple.</h2>
-    <p class="lead" style="color:#b5c7c9;margin-top:0">Five-minute reads on sleep and rest, in plain words and checked against research.</p>
-   </div>
-   <div class="sleepcard" aria-hidden="true">
-    <svg viewBox="0 0 100 100"><path d="M66 6A46 46 0 1 0 66 94A62 62 0 0 1 66 6Z" fill="#cfeee9"/></svg>
-    <img src="dexter-assets/lumi-v4.svg" alt="">
-    <svg viewBox="0 0 100 100" style="transform:scaleX(-1)"><path d="M66 6A46 46 0 1 0 66 94A62 62 0 0 1 66 6Z" fill="#cfeee9"/></svg>
-   </div>
-  </div>
- </div>
-</section>
+
 
 <!-- 7. Reviews -->
-<section class="center" style="padding-top:24px">
- <div class="wrap">
-  <p class="eye"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> &nbsp;5.0 on Google</p>
-  <h2>What people say.</h2>
-  <div class="revs">
-   <figure class="rev"><blockquote>The pantheon breathwork and meditation method was a profound experience! It helped me create inner space; it felt like cleaning the internal bedroom!</blockquote><figcaption><b>Anup</b> · Google</figcaption></figure>
-   <figure class="rev"><blockquote>I was really happy to practice this immersive breathing and meditation experience in Rishikesh! Om Namah Shivaya</blockquote><figcaption><b>Samarth Jaiswal</b> · Google</figcaption></figure>
-   <figure class="rev"><blockquote>Powerful and beautiful guided journey</blockquote><figcaption><b>Martina</b> · Google</figcaption></figure>
-  </div>
-  <p class="src">From live sessions and the recorded Method.</p>
- </div>
-</section>
+
 
 <!-- 8. Price and safety -->
 <section class="price" id="start">
@@ -348,7 +323,7 @@ footer a{color:var(--mute);margin:0 8px}
     <li>Pantheon Sleep reads</li>
     <li>Mood with Lumi when it arrives</li>
    </ul>
-   <a class="btn" href="https://thepantheonmethod.com/checkout/?add-to-cart=2293">Start now</a>
+   <a class="btn" href="https://thepantheonmethod.com/checkout/?add-to-cart=2293">Start now</a><p class="refund" style="font:600 13px/1.45 -apple-system,sans-serif;margin:10px auto 0;opacity:.75;text-align:center;flex-basis:100%">14-day money-back guarantee. Not for you? Email us for a full refund.</p>
    <p class="pay">Instant access · Card · Apple Pay · Google Pay · PayPal</p>
    <p class="safe">The Method uses forceful breathing with breath holds. Not for everyone. <a href="https://thepantheonmethod.com/safety-precautions/">Check who should not do this</a>.</p>
   </div>
@@ -375,7 +350,7 @@ footer a{color:var(--mute);margin:0 8px}
  <div class="wrap">
   <h2>Breathe, simply.</h2>
   <p class="lead" style="margin:0 auto">One app. Every level. $99, yours for life.</p>
-  <a class="btn light" href="https://thepantheonmethod.com/checkout/?add-to-cart=2293">Start now</a>
+  <a class="btn light" href="https://thepantheonmethod.com/checkout/?add-to-cart=2293">Start now</a><p class="refund" style="font:600 13px/1.45 -apple-system,sans-serif;margin:10px auto 0;opacity:.75;text-align:center;flex-basis:100%">14-day money-back guarantee. Not for you? Email us for a full refund.</p>
  </div>
 </section>
 </main>
@@ -399,6 +374,23 @@ footer a{color:var(--mute);margin:0 8px}
   bar.classList.toggle('on',!vis['hero']&&!vis['price']&&!vis['final']);},{threshold:0});
  [hero,price,fin].forEach(function(el){io.observe(el)});
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('video[autoplay]').forEach(function(v){v.removeAttribute('autoplay');v.pause()})}
+})();
+</script>
+<script>
+(function(){
+ var reel=document.getElementById('reel');
+ reel.addEventListener('click',function(){
+  if(reel.querySelector('iframe'))return;
+  var f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/'+reel.dataset.id+'?autoplay=1&playsinline=1&rel=0';
+  f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='The Pantheon Method';
+  reel.innerHTML='';reel.appendChild(f);
+ });
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('video[autoplay]').forEach(function(v){v.removeAttribute('autoplay');v.pause()})}
+ if(!('IntersectionObserver' in window))return;
+ var bar=document.getElementById('bar'),els=[document.querySelector('.hero'),document.getElementById('start'),document.querySelector('.final')],vis=[0,0,0];
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[els.indexOf(e.target)]=e.isIntersecting});bar.classList.toggle('on',!vis[0]&&!vis[1]&&!vis[2])});
+ els.forEach(function(el){io.observe(el)});
 })();
 </script>
 </body>
